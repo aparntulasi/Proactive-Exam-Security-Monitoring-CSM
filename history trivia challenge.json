@@ -1,0 +1,34 @@
+{
+  "questions": [
+    {
+      "question_text": "Who was the first President of the United States?",
+      "question_type": "multiple_choice",
+      "options": ["Thomas Jefferson", "George Washington", "Abraham Lincoln", "John Adams"],
+      "correct_answer": "George Washington"
+    },
+    {
+      "question_text": "The Declaration of Independence was signed in 1776.",
+      "question_type": "true_false",
+      "options": ["True", "False"],
+      "correct_answer": "True"
+    },
+    {
+      "question_text": "What ancient wonder was located in Egypt?",
+      "question_type": "short_answer",
+      "options": null,
+      "correct_answer": "Great Pyramid of Giza"
+    },
+    {
+      "question_text": "Which empire was ruled by Julius Caesar?",
+      "question_type": "multiple_choice",
+      "options": ["Ottoman Empire", "Roman Empire", "Byzantine Empire", "Mongol Empire"],
+      "correct_answer": "Roman Empire"
+    },
+    {
+      "question_text": "World War II ended in 1940.",
+      "question_type": "true_false",
+      "options": ["True", "False"],
+      "correct_answer": "False"
+    }
+  ]
+}

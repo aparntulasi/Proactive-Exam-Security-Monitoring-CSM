@@ -1,0 +1,13 @@
+# Question 1
+Type: coding
+Text: Write a Python function to calculate the factorial of a number.
+# Question 2
+Type: multiple_choice
+Text: What is the time complexity of a binary search algorithm?
+Options: O(n), O(log n), O(n^2), O(1)
+Correct Answer: O(log n)
+# Question 3
+Type: true_false
+Text: In Python, lists are immutable.
+Options: True, False
+Correct Answer: False

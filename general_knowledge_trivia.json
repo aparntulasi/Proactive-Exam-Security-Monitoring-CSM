@@ -1,0 +1,34 @@
+{
+  "questions": [
+    {
+      "question_text": "What is the capital city of France?",
+      "question_type": "multiple_choice",
+      "options": ["London", "Berlin", "Paris", "Madrid"],
+      "correct_answer": "Paris"
+    },
+    {
+      "question_text": "The Great Wall of China is visible from space.",
+      "question_type": "true_false",
+      "options": ["True", "False"],
+      "correct_answer": "False"
+    },
+    {
+      "question_text": "Who painted the Mona Lisa?",
+      "question_type": "short_answer",
+      "options": null,
+      "correct_answer": "Leonardo da Vinci"
+    },
+    {
+      "question_text": "Which country hosted the 2016 Summer Olympics?",
+      "question_type": "multiple_choice",
+      "options": ["China", "Brazil", "Japan", "Australia"],
+      "correct_answer": "Brazil"
+    },
+    {
+      "question_text": "The inventor of the telephone is Thomas Edison.",
+      "question_type": "true_false",
+      "options": ["True", "False"],
+      "correct_answer": "False"
+    }
+  ]
+}

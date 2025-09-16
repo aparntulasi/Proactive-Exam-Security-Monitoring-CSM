@@ -1,0 +1,31 @@
+{
+  "exam": {
+    "title": "Science Trivia Exam",
+    "link": "internal_exam",
+    "duration": 1800,
+    "exam_type": "internal",
+    "status": "active",
+    "start_time": "2025-03-23 17:42:00",
+    "end_time": null
+  },
+  "questions": [
+    {
+      "question_text": "What gas do plants use for photosynthesis?",
+      "question_type": "multiple_choice",
+      "options": ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+      "correct_answer": "Carbon Dioxide"
+    },
+    {
+      "question_text": "The human body has 206 bones.",
+      "question_type": "true_false",
+      "options": ["True", "False"],
+      "correct_answer": "True"
+    },
+    {
+      "question_text": "What is the primary source of energy for Earth's climate system?",
+      "question_type": "short_answer",
+      "options": null,
+      "correct_answer": "Sun"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "exam": {
+    "title": "Science Basics Exam",
+    "link": "internal_exam",
+    "duration": 3600,
+    "exam_type": "internal",
+    "status": "active",
+    "start_time": "2025-03-23 14:35:00",
+    "end_time": null
+  },
+  "questions": [
+    {
+      "question_text": "What is the primary source of energy for Earth's climate system?",
+      "question_type": "multiple_choice",
+      "options": ["Sun", "Moon", "Earth's core", "Ocean currents"],
+      "correct_answer": "Sun"
+    },
+    {
+      "question_text": "The chemical formula for water is H2O.",
+      "question_type": "true_false",
+      "options": ["True", "False"],
+      "correct_answer": "True"
+    },
+    {
+      "question_text": "What gas, discovered on the sun before Earth, is the second most abundant element in the universe?",
+      "question_type": "short_answer",
+      "options": null,
+      "correct_answer": "Helium"
+    },
+    {
+      "question_text": "Which planet is closest to the Sun?",
+      "question_type": "multiple_choice",
+      "options": ["Venus", "Mercury", "Earth", "Mars"],
+      "correct_answer": "Mercury"
+    },
+    {
+      "question_text": "All living organisms require oxygen to survive.",
+      "question_type": "true_false",
+      "options": ["True", "False"],
+      "correct_answer": "False"
+    }
+  ]
+}

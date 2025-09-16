@@ -1,0 +1,166 @@
+submit_exam.php accessed with user_id: 1
+Received exam_id: 15
+Question ID: 15, User Answer: N.CHANDRABABU NAIDU, Correct Answer: N.CHANDRABABU NAIDU
+Question ID: 16, User Answer: K.Pawan Kalyan, Correct Answer: K.Pawan Kalyan
+Question ID: 17, User Answer: True, Correct Answer: True
+Exam submitted successfully for exam_id: 15, score: 3, status: fully_graded
+submit_exam.php accessed with user_id: 1
+Received exam_id: 13
+Question ID: 10, User Answer: Bjourne, Correct Answer: Bjourne
+Question ID: 11, User Answer: True, Correct Answer: True
+Exam submitted successfully for exam_id: 13, score: 100, status: fully_graded
+submit_exam.php accessed with user_id: 1
+Received exam_id: 14
+Question ID: 12, User Answer: printf(), Correct Answer: printf()
+Question ID: 13, User Answer: Djarne Stroustup, Correct Answer: Bjarne Stroustrup
+Question ID: 14, User Answer: printf(), Correct Answer: printf()
+Exam submitted successfully for exam_id: 14, score: 2, status: fully_graded
+submit_exam.php accessed with user_id: 1
+Received exam_id: 16
+Question ID: 18, User Answer: Mani, Correct Answer: Mani
+Question ID: 19, User Answer: printf(), Correct Answer: printf()
+Exam submitted successfully for exam_id: 16, score: 2, status: fully_graded
+submit_exam.php accessed with user_id: 1
+Received exam_id: 16
+User not authorized for exam_id: 16
+submit_exam.php accessed with user_id: 1
+Received exam_id: 16
+User not authorized for exam_id: 16
+submit_exam.php accessed with user_id: 1
+Received exam_id: 16
+User not authorized for exam_id: 16
+submit_exam.php accessed with user_id: 1
+Received exam_id: 16
+User not authorized for exam_id: 16
+submit_exam.php accessed with user_id: 1
+Received exam_id: 16
+User not authorized for exam_id: 16
+submit_exam.php accessed with user_id: 1
+Received exam_id: 16
+User not authorized for exam_id: 16
+submit_exam.php accessed with user_id: 3
+Received exam_id: 12
+Question ID: 5, User Answer: , Correct Answer: printf()
+Question ID: 6, User Answer: , Correct Answer: True
+Question ID: 7, User Answer: , Correct Answer: Dennis Ritchie
+Question ID: 8, User Answer: , Correct Answer: The main difference between the POP and OOP is that the POP follows top-down approach and OOP follows the bottom-up approach.
+Question ID: 9, User Answer: , Correct Answer: An attribute that identifies a piece of data and instructs a computer system on how to interpret its value is called a data type.     The term &#34;data type&#34; in software programming describes the kind of value a variable possesses and the kinds of mathematical, relational, or logical operations that can be performed on it without leading to an error. Numerous programming languages, for instance, utilize the data types string, integer, and floating point to represent text, whole numbers, and values with decimal points, respectively. An interpreter or compiler can determine how a programmer plans to use a given set of data by looking up its data type.  The data comes in different forms. Examples include:  your name – a string of characters your age – usually an integer the amount of money in your pocket- usually decimal type today&#39;s date - written in date time format.  1. Primitive Data Types: Primitives are predefined data types that are independent of all other kinds and include basic values of particular attributes, like text or numeric values. They are the most fundamental type and are used as the foundation for more complex data types. Most computer languages probably employ some variation of these simple data types.    2. Composite Data Types: Composite data types are made up of various primitive kinds that are typically supplied by the user. They are also referred to as user-defined or non-primitive data types.  Composite types fall into four main categories: semi-structured (stores data as a set of relationships); multimedia (stores data as images, music, or videos); homogeneous (needs all values to be of the same data type); and tabular (stores data in tabular form).     3. User Defined Data Types: A user-defined data type (UDT) is a data type that derived from an existing data type. You can use other built-in types already available and create your own customized data types.  
+Exam submitted successfully for exam_id: 12, score: 0, status: submitted
+submit_exam.php accessed with user_id: 3
+Received exam_id: 13
+Question ID: 10, User Answer: Bjourne, Correct Answer: Bjourne
+Question ID: 11, User Answer: True, Correct Answer: True
+Exam submitted successfully for exam_id: 13, score: 100, status: fully_graded
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+Question ID: 12, User Answer: printf(), Correct Answer: printf()
+Question ID: 13, User Answer: , Correct Answer: Bjarne Stroustrup
+Question ID: 14, User Answer: , Correct Answer: printf()
+Exam submitted successfully for exam_id: 14, score: 1, status: submitted
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: 3
+Received exam_id: 14
+User not authorized for exam_id: 14
+submit_exam.php accessed with user_id: not set
+Unauthorized access

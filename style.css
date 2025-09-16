@@ -1,0 +1,624 @@
+/* Import Google Fonts for modern typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #f0f4ff, #d6eaff); /* Soft blue gradient */
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.7;
+}
+
+/* Full-screen mode for exam */
+body.fullscreen {
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Header styling */
+header {
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6); /* Gradient blue header */
+    color: white;
+    padding: 20px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+nav h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-left: 24px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+    color: #dbeafe;
+    transform: translateY(-2px);
+}
+
+/* Container styling */
+.container {
+    background: linear-gradient(145deg, #ffffff, #f8fafc); /* Subtle gradient for container */
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.container h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #1e3a8a;
+    letter-spacing: -0.5px;
+}
+
+.container h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 24px 0 16px;
+    color: #1e40af;
+}
+
+/* Form styling */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+label {
+    font-weight: 500;
+    color: #374151;
+    text-align: left;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #f9fafb;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+}
+
+/* Validation states for form inputs */
+input:invalid:not(:focus), textarea:invalid:not(:focus) {
+    border-color: #dc2626;
+}
+
+input:valid, textarea:valid {
+    border-color: #22c55e;
+}
+
+/* File input styling */
+input[type="file"] {
+    padding: 10px;
+    border: 2px dashed #d1d5db;
+    background: #f9fafb;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #3b82f6;
+}
+
+/* Radio and checkbox styling */
+input[type="radio"], input[type="checkbox"] {
+    width: auto;
+    margin-right: 12px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+/* Button container */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+/* Button styling */
+button {
+    padding: 14px 32px;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+button:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.back-btn {
+    background: linear-gradient(90deg, #6b7280, #4b5563);
+}
+
+.back-btn:hover {
+    background: linear-gradient(90deg, #4b5563, #374151);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(75, 85, 99, 0.3);
+}
+
+.logout-btn {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.logout-btn:hover {
+    background: linear-gradient(90deg, #dc2626, #b91c1c);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+}
+
+/* Question entry styling */
+.question-entry {
+    background: #f8fafc;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.question-entry:hover {
+    transform: translateY(-4px);
+}
+
+.question-entry .options {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Exam question styling */
+.question {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.question:hover {
+    transform: translateY(-4px);
+}
+
+.question pre {
+    white-space: pre-wrap;
+    font-family: 'Courier New', monospace;
+    background: #f0f0f0;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: #1f2937;
+    margin-bottom: 16px;
+}
+
+.options {
+    margin-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    color: #374151;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th, table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+table th {
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table tr {
+    transition: background 0.3s ease;
+}
+
+table tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+table tr:hover {
+    background: #f1f5f9;
+}
+
+table td {
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+table td a {
+    display: inline-block;
+    padding: 8px 16px;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+table td a:hover {
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+/* Timer styling */
+#timer {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #dc2626;
+    margin: 24px 0;
+    background: #fef2f2;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: inline-block;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.1);
+}
+
+/* Proctoring message styling */
+.proctoring-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    padding: 24px 32px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #dc2626;
+    border-left: 6px solid #dc2626;
+    text-align: center;
+    max-width: 400px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.proctoring-message button {
+    margin-top: 16px;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    padding: 10px 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.proctoring-message button:hover {
+    background: linear-gradient(90deg, #16a34a, #15803d);
+    transform: translateY(-2px);
+}
+
+/* Backdrop for proctoring message */
+.backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.proctoring-message[style*="display: block"] ~ .backdrop {
+    display: block;
+}
+
+/* Error and warning messages */
+.error {
+    color: #dc2626;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    background: #fef2f2;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border-left: 4px solid #dc2626;
+}
+
+.warning {
+    color: #d97706;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    background: #fefce8;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border-left: 4px solid #d97706;
+}
+
+/* Links */
+a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+    transform: translateY(-1px);
+}
+
+/* Webcam styling */
+#webcam {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 280px;
+    border: 3px solid #3b82f6;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    background: #000;
+    z-index: 999;
+    transition: transform 0.3s ease;
+}
+
+#webcam:hover {
+    transform: scale(1.05);
+}
+
+#webcam::before {
+    content: "Live Proctoring";
+    position: absolute;
+    top: -30px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #3b82f6;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#webcam video {
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+}
+
+/* Feedback textarea */
+textarea#feedback {
+    min-height: 120px;
+    resize: vertical;
+    border: 2px solid #d1d5db;
+    padding: 16px;
+    font-size: 1rem;
+    background: #f9fafb;
+    border-radius: 10px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea#feedback:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+}
+
+/* Footer styling */
+footer {
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    color: white;
+    text-align: center;
+    padding: 16px 0;
+    margin-top: auto;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+footer a {
+    color: #dbeafe;
+    margin: 0 8px;
+    font-size: 0.9rem;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 85%;
+    }
+
+    #webcam {
+        width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 92%;
+        margin: 24px auto;
+        padding: 24px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    nav h1 {
+        margin-bottom: 12px;
+        font-size: 1.5rem;
+    }
+
+    nav a {
+        margin: 0 12px;
+        font-size: 0.95rem;
+    }
+
+    #webcam {
+        width: 180px;
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    table th, table td {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .container h2 {
+        font-size: 1.75rem;
+    }
+
+    .container h3 {
+        font-size: 1.25rem;
+    }
+
+    #timer {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 16px;
+    }
+
+    #webcam {
+        width: 140px;
+        bottom: 12px;
+        right: 12px;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+
+    table th, table td {
+        padding: 8px 12px;
+    }
+
+    .proctoring-message {
+        max-width: 90%;
+        padding: 16px;
+    }
+
+    #timer {
+        font-size: 1rem;
+    }
+}
