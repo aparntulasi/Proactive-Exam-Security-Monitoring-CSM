@@ -1,0 +1,174 @@
+CREATE DATABASE exam_portal1;
+USE exam_portal1;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    email VARCHAR(255) NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'user') DEFAULT 'user',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE exams (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    link VARCHAR(255) NOT NULL UNIQUE, -- Internal exam identifier
+    created_by INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    duration INT NOT NULL DEFAULT 3600, -- In seconds
+    display_type ENUM('sequential', 'all_at_once') NOT NULL DEFAULT 'sequential',
+    exam_type ENUM('internal', 'external') NOT NULL DEFAULT 'internal',
+    external_link VARCHAR(255) DEFAULT NULL, -- For external exams
+    start_time TIMESTAMP NULL DEFAULT NULL,
+    end_time TIMESTAMP NULL DEFAULT NULL,
+    status ENUM('draft', 'active', 'completed') DEFAULT 'draft',
+    negative_marking DECIMAL(5,2) DEFAULT 0.0,
+    negative_marking_type ENUM('fixed', 'percentage') DEFAULT 'fixed',
+    FOREIGN KEY (created_by) REFERENCES users(id)
+);
+
+CREATE TABLE questions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    exam_id INT NOT NULL,
+    question_text TEXT NOT NULL,
+    question_type ENUM('multiple_choice', 'true_false', 'fill_in_the_blank', 'short_answer', 'essay') NOT NULL,
+    options JSON DEFAULT NULL,
+    correct_answer TEXT DEFAULT NULL,
+    max_score INT DEFAULT 1,
+    FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE
+);
+
+CREATE TABLE exam_results (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    exam_id INT NOT NULL,
+    total_score INT DEFAULT 0,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('submitted', 'partially_graded', 'fully_graded') DEFAULT 'submitted',
+    feedback TEXT DEFAULT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (exam_id) REFERENCES exams(id)
+);
+
+CREATE TABLE question_responses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    exam_id INT NOT NULL,
+    question_id INT NOT NULL,
+    response TEXT NOT NULL,
+    auto_score INT DEFAULT 0,
+    manual_score INT DEFAULT NULL,
+    graded BOOLEAN DEFAULT FALSE,
+    submitted_at DATETIME NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+);
+
+CREATE TABLE proctoring_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    exam_id INT,
+    violation_type VARCHAR(50),
+    logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (exam_id) REFERENCES exams(id)
+);
+
+CREATE TABLE user_exams (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    exam_id INT NOT NULL,
+    status ENUM('pending', 'completed') DEFAULT 'pending',
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (exam_id) REFERENCES exams(id)
+);
+
+ALTER TABLE questions
+MODIFY COLUMN question_type ENUM('multiple_choice', 'true_false', 'fill_in_the_blank', 'short_answer', 'essay', 'coding') NOT NULL;
+
+CREATE TABLE user_answers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    exam_id INT NOT NULL,
+    question_id INT NOT NULL,
+    answer TEXT NOT NULL,
+    is_correct TINYINT DEFAULT NULL, -- 1 for correct, 0 for incorrect, NULL for manual grading (e.g., coding questions)
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+);
+
+select * from exams;
+
+select * from users;
+
+CREATE TABLE submissions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    exam_id INT NOT NULL,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (exam_id) REFERENCES exams(id),
+    UNIQUE (user_id, exam_id) -- Prevent duplicate submissions
+);
+
+ALTER TABLE submissions ADD COLUMN start_time TIMESTAMP NULL;
+
+ALTER TABLE users
+MODIFY COLUMN username VARCHAR(50) NOT NULL UNIQUE,
+MODIFY COLUMN email VARCHAR(255) NOT NULL UNIQUE;
+
+ALTER TABLE exams
+MODIFY COLUMN link VARCHAR(255) DEFAULT NULL, -- Make nullable
+DROP INDEX link, -- Remove UNIQUE constraint on link
+MODIFY COLUMN status ENUM('active', 'inactive') DEFAULT 'inactive';
+
+ALTER TABLE submissions ADD COLUMN feedback TEXT DEFAULT NULL;
+
+ALTER TABLE submissions ADD COLUMN score INT DEFAULT 0;
+
+select * from submissions;
+
+select * from exam_results;
+
+select * from proctoring_logs;
+
+select * from questions;
+
+select * from user_answers;
+
+select * from user_exams;
+
+select * from question_responses;
+
+ALTER TABLE questions
+ADD COLUMN negative_marking DECIMAL(5,2) DEFAULT 0.0;
+
+ALTER TABLE submissions ADD CONSTRAINT unique_user_exam UNIQUE (user_id, exam_id);
+
+SHOW INDEXES FROM submissions;
+
+-- Add details column to proctoring_logs
+ALTER TABLE proctoring_logs ADD COLUMN event_details TEXT AFTER event_type;
+ALTER TABLE proctoring_logs CHANGE COLUMN logged_at timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
+-- Add unique constraint to prevent duplicate submissions
+ALTER TABLE submissions ADD CONSTRAINT unique_user_exam UNIQUE (user_id, exam_id);
+
+-- Add manual_score column to user_answers
+ALTER TABLE user_answers ADD COLUMN manual_score INT DEFAULT NULL AFTER is_correct;
+
+-- Add negative_marking to questions table
+ALTER TABLE questions ADD COLUMN negative_marking DECIMAL(5,2) DEFAULT 0.0;
+
+ALTER TABLE questions 
+ADD COLUMN case_sensitive BOOLEAN DEFAULT FALSE,
+ADD COLUMN partial_credit BOOLEAN DEFAULT FALSE,
+ADD COLUMN acceptable_answers TEXT DEFAULT NULL; -- For multiple correct answers
+
+ALTER TABLE user_answers
+ADD COLUMN auto_score INT DEFAULT NULL,
+ADD COLUMN final_score INT DEFAULT NULL; 
+
